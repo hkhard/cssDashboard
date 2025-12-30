@@ -1,0 +1,135 @@
+/* Stat Cards */
+.stat-card {
+    background: var(--dashboard-bg-surface);
+    border-radius: var(--dashboard-radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: var(--dashboard-shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--dashboard-border);
+    text-decoration: none;
+    /* For link-based stat cards */
+    cursor: default;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--dashboard-shadow-md);
+}
+
+.stat-card--drillable {
+    cursor: pointer;
+}
+
+.stat-card--drillable:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--dashboard-shadow-md);
+    border-color: var(--dashboard-primary);
+}
+
+.stat-card__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.stat-card--primary .stat-card__icon {
+    background: rgba(37, 99, 235, 0.1);
+    color: var(--dashboard-primary);
+}
+
+.stat-card--success .stat-card__icon {
+    background: rgba(34, 197, 94, 0.1);
+    color: var(--dashboard-success);
+}
+
+.stat-card__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dashboard-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.stat-card__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dashboard-text-main);
+    margin-top: 0.25rem;
+}
+
+/* Drill-down Modals (CSS-only) */
+.drill-down-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 99999;
+}
+
+.drill-down-overlay:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.drill-down-modal {
+    background: var(--dashboard-bg-surface);
+    width: 90%;
+    max-width: 600px;
+    border-radius: var(--dashboard-radius);
+    padding: 2rem;
+    box-shadow: var(--dashboard-shadow-md);
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.drill-down-overlay:target .drill-down-modal {
+    transform: translateY(0);
+}
+
+.drill-down-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    color: var(--dashboard-text-muted);
+    text-decoration: none;
+    line-height: 1;
+}
+
+.drill-down-content h3 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--dashboard-border);
+    padding-bottom: 1rem;
+}
+
+/* iframe wrappers */
+.component-iframe-wrapper {
+    background: var(--dashboard-bg-surface);
+    border-radius: var(--dashboard-radius);
+    overflow: hidden;
+    border: 1px solid var(--dashboard-border);
+}
+
+.css-dashboard--iframe {
+    padding: 0 !important;
+    background: transparent !important;
+}
